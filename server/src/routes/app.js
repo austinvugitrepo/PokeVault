@@ -273,7 +273,7 @@ app.post("/api/auth/register", loginLimiter, async (req, res) => {
     const passwordHash = hashPassword(password);
 
     await client.query(
-      'INSERT INTO "User" (userid, username, email, passwordhash, createdat) ' +
+      'INSERT INTO "User" (userid, username, email, passwordhash, createdate) ' +
         "VALUES ($1, $2, $3, $4, CURRENT_DATE)",
       [userId, username, email, passwordHash]
     );
