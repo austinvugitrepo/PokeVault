@@ -1,6 +1,6 @@
 const express = require("express");
 const session = require("express-session");
-const cors = require("cors")
+const cors = require("cors");
 const { rateLimit } = require("express-rate-limit");
 const { randomBytes, scryptSync, timingSafeEqual } = require("node:crypto");
 
@@ -42,36 +42,36 @@ if (
 
 const app = express();
 
-// Trust render
-if (process.env.NODE_ENV === 'production'){
-  app.set("trust proxy", 1)
+// Trust Render's reverse proxy in production.
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
 }
 
-//Allowed Origins
+// Allowed frontend origins.
 const allowedOrigins = [
-  "https://localhost:3000",
-  "https://localhost:5173",
+  "http://localhost:3000",
+  "http://localhost:5173",
   process.env.FRONTEND_URL,
-].filter(Boolean)
+].filter(Boolean);
 
-//Configure CORS
+// Configure CORS.
 app.use(
   cors({
-    origin: function (origin, callback){
-      // Allow requests without an origin
+    origin: function (origin, callback) {
+      // Allow requests without an Origin header.
       if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true)
-      } else{
-        callback (new Error("Origin Not Authorized"))
+        callback(null, true);
+      } else {
+        callback(new Error("Origin Not Authorized"));
       }
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
-)
+);
 
-app.use(express.json({limit: "10kb"}))
+app.use(express.json({ limit: "10kb" }));
 
 app.use(
   session({
@@ -81,11 +81,14 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-       sameSite: process.env.NODE_ENV === "production"
-    ? "none"
-    : "strict",
-    secure: process.env.NODE_ENV === "production",
-    maxAge: 60 * 60 * 1000,
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 60 * 60 * 1000,
+
+      sameSite: "strict",
+      secure: false, // Local HTTP development only.
+      maxAge: 60 * 60 * 1000,
+
     },
   })
 );
@@ -313,9 +316,7 @@ app.post("/api/auth/logout", requireAuth, (req, res, next) => {
 
     res.clearCookie("pokevault.sid", {
       httpOnly: true,
-      sameSite: process.env.NODE_ENV === "production"
-       ? "none"
-       : "strict",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
       secure: process.env.NODE_ENV === "production",
       path: "/",
     });
