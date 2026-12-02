@@ -1,40 +1,217 @@
-/* Basic layout for the Pokedex page. Rename the classes if the component uses different ones. */
-.pokedex {
-  max-width: 70rem;
+
+/* Main Pokedex page */
+.dex {
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1.5rem;
+  color: #f1eff7;
 }
 
-.pokedex-search {
-  width: 100%;
-  max-width: 24rem;
-  padding: 0.6rem 0.8rem;
+.dex h1 {
+  margin-bottom: 0.4rem;
+  color: #ffffff;
+  font-size: 2.2rem;
+}
+
+.dex-sub {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #c5bdcf;
+}
+
+/* Search and type filter */
+.dex-controls {
+  display: flex;
+  gap: 1rem;
   margin-bottom: 1rem;
+}
+
+.dex-search,
+.dex-select {
+  box-sizing: border-box;
+  padding: 0.8rem;
+  color: #f1eff7;
+  background: #242130;
+  border: 1px solid #625771;
+  border-radius: 0.5rem;
   font-size: 1rem;
-  border: 0.125rem solid #c5cfdf;
+}
+
+.dex-search {
+  flex: 1;
+  min-width: 0;
+}
+
+.dex-select {
+  min-width: 150px;
+}
+
+.dex-search:focus,
+.dex-select:focus {
+  border-color: #b66be0;
+  outline: 2px solid #b66be0;
+}
+
+/* Results information */
+.dex-count {
+  margin: 1rem 0;
+  color: #c5bdcf;
+  font-size: 0.9rem;
+}
+
+.dex-error {
+  padding: 0.8rem;
+  color: #ffdce0;
+  background: #572832;
   border-radius: 0.5rem;
 }
 
-.pokedex-grid {
+/* Pokemon grid */
+.dex-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 1rem;
+  padding: 0;
+  list-style: none;
 }
 
-.pokedex-card {
-  padding: 0.8rem;
-  text-align: center;
-  background: #f3f6fb;
-  color: #0f1b2d;
+/* Pokemon cards */
+.dex-card {
+  overflow: hidden;
+  background: #242130;
+  border: 1px solid #494054;
   border-radius: 0.8rem;
+  transition: border-color 0.15s, transform 0.15s;
 }
 
-.pokedex-card img {
-  max-width: 100%;
-  height: auto;
+.dex-card:hover {
+  border-color: #b66be0;
+  transform: translateY(-3px);
 }
 
-.pokedex-card h3 {
-  margin: 0.4rem 0 0;
+.dex-card-open {
+  border-color: #b83b45;
+}
+
+/* Clickable card section */
+.dex-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 1.2rem;
+  color: #f1eff7;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dex-card-btn:focus-visible {
+  outline: 3px solid #f5c6ff;
+  outline-offset: -3px;
+}
+
+.dex-id {
+  margin-bottom: 0.4rem;
+  color: #dca0e9;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.dex-name {
+  margin-bottom: 0.8rem;
+  color: #ffffff;
+  font-size: 1.2rem;
   text-transform: capitalize;
+}
+
+.dex-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.dex-type {
+  padding: 0.3rem 0.65rem;
+  color: #ffffff;
+  background: #49334f;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Expanded Pokemon stats */
+.dex-stats {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0 1.2rem 1.2rem;
+}
+
+.dex-stat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem;
+  color: #d1cadc;
+  font-size: 0.85rem;
+}
+
+.dex-stat dt {
+  font-weight: 600;
+}
+
+.dex-stat dd {
+  margin: 0;
+  color: #ffffff;
+}
+
+/* Stat bars */
+.dex-bar {
+  grid-column: 1 / -1;
+  height: 7px;
+  overflow: hidden;
+  background: #171520;
+  border-radius: 1rem;
+}
+
+.dex-bar-fill {
+  height: 100%;
+  background: #b83b45;
+  border-radius: 1rem;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  .dex {
+    padding: 1rem;
+  }
+
+  .dex-controls {
+    flex-direction: column;
+  }
+
+  .dex-select {
+    width: 100%;
+  }
+
+  .dex-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .dex-card-btn {
+    padding: 0.9rem;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .dex-card {
+    transition: none;
+  }
+
+  .dex-card:hover {
+    transform: none;
+  }
 }
