@@ -114,3 +114,8 @@ Example:
 Do a GET Request (You should see 1 test entry in the result box)
 
 http://localhost:5000/api/Generation
+
+
+## AI Assistance Disclosure
+
+Austin: I used quite a bit of AI for this project. I used AI to handle the planning for how to integrate the frontend to the server api. I also used AI for assisting with writing code, and had help from it for the README. Lastly I used AI to help understand bugs and overall error handling.
