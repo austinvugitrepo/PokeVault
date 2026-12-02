@@ -1,25 +1,30 @@
-/* Full-screen dark background with the login card centered on it */
+
+/* Login page background */
 .login-page {
   min-height: 100vh;
+  box-sizing: border-box;
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background: #0f1b2d;
+  background: #171520;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Login card */
 .login-card {
   position: relative;
   width: 100%;
-  max-width: 24rem;
+  max-width: 25rem;
+  box-sizing: border-box;
   padding: 3.5rem 2rem 2rem;
-  background: #f3f6fb;
-  color: #0f1b2d;
-  border-radius: 1.25rem;
-  border-top: 0.4rem solid #ffcb05;
+  background: #242130;
+  color: #f1eff7;
+  border: 1px solid #494054;
+  border-top: 0.35rem solid #b83b45;
+  border-radius: 1rem;
 }
 
-/* The little Poké Ball sitting on top of the card. It's all CSS, no image file needed. */
+/* Pokeball decoration */
 .login-ball {
   position: absolute;
   top: -1.9rem;
@@ -28,91 +33,288 @@
   height: 3.6rem;
   transform: translateX(-50%);
   border-radius: 50%;
-  border: 0.25rem solid #0f1b2d;
+  border: 0.25rem solid #171520;
   background:
-    radial-gradient(circle at center, #f3f6fb 0 0.45rem, #0f1b2d 0.45rem 0.6rem, transparent 0.6rem),
-    linear-gradient(#e63946 0 46%, #0f1b2d 46% 54%, #f3f6fb 54% 100%);
+    radial-gradient(
+      circle at center,
+      #ffffff 0 0.35rem,
+      #171520 0.36rem 0.55rem,
+      transparent 0.56rem
+    ),
+    linear-gradient(
+      to bottom,
+      #e53935 0 45%,
+      #171520 45% 55%,
+      #ffffff 55% 100%
+    );
 }
 
+/* Heading */
 .login-card h1 {
   margin: 0;
   text-align: center;
-  font-size: 1.9rem;
-  letter-spacing: 0.01em;
+  color: #ffffff;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
 }
 
 .login-sub {
-  margin: 0.35rem 0 1.75rem;
+  margin: 0.4rem 0 1.75rem;
   text-align: center;
-  color: #4a5a73;
+  color: #c5bdcf;
 }
 
+/* Form labels */
 .login-card label {
   display: block;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
+  color: #f1eff7;
   font-weight: 600;
   font-size: 0.95rem;
 }
 
+/* Input fields */
 .login-card input {
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 1.1rem;
-  padding: 0.7rem 0.8rem;
-  font-size: 1rem;
-  color: #0f1b2d;
-  background: #ffffff;
-  border: 0.125rem solid #c5cfdf;
-  border-radius: 0.6rem;
-}
-
-/* Blue outline when you tab onto something, so keyboard users can see where they are */
-.login-card input:focus-visible,
-.login-card button:focus-visible {
-  outline: 0.1875rem solid #3b5ba7;
-  outline-offset: 0.125rem;
-}
-
-.login-card button {
-  width: 100%;
   padding: 0.8rem;
   font-size: 1rem;
+/* Login page background */
+.login-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: #171520;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Login card */
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 25rem;
+  box-sizing: border-box;
+  padding: 3.5rem 2rem 2rem;
+  background: #242130;
+  color: #f1eff7;
+  border: 1px solid #494054;
+  border-top: 0.35rem solid #b83b45;
+  border-radius: 1rem;
+}
+
+/* Pokeball decoration */
+.login-ball {
+  position: absolute;
+  top: -1.9rem;
+  left: 50%;
+  width: 3.6rem;
+  height: 3.6rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 0.25rem solid #171520;
+  background:
+    radial-gradient(circle at center, #f1eff7 0 0.45rem, #171520 0.45rem 0.6rem, transparent 0.6rem),
+    linear-gradient(#b83b45 0 46%, #171520 46% 54%, #f1eff7 54% 100%);
+}
+
+/* Heading */
+.login-card h1 {
+  margin: 0;
+  text-align: center;
+  color: #ffffff;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+}
+
+.login-sub {
+  margin: 0.4rem 0 1.75rem;
+  text-align: center;
+  color: #c5bdcf;
+}
+
+/* Form labels */
+.login-card label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #f1eff7;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Input fields */
+.login-card input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 1.1rem;
+  padding: 0.8rem;
+  font-size: 1rem;
+  color: #f1eff7;
+  background: #171520;
+  border: 1px solid #625771;
+  border-radius: 0.5rem;
+}
+
+.login-card input:focus {
+  border-color: #b66be0;
+  outline: none;
+}
+
+/* Keyboard accessibility */
+.login-card input:focus-visible,
+.login-card button:focus-visible,
+.login-switch a:focus-visible {
+  outline: 3px solid #f5c6ff;
+  outline-offset: 3px;
+}
+
+/* Login button */
+.login-card button {
+  width: 100%;
+  padding: 0.85rem;
+  margin-top: 0.25rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: #0f1b2d;
-  background: #ffcb05;
+  color: #ffffff;
+  background: #a83240;
   border: none;
-  border-radius: 0.6rem;
+  border-radius: 0.5rem;
   cursor: pointer;
+  transition: background-color 0.15s, transform 0.15s;
 }
 
 .login-card button:hover:not(:disabled) {
-  background: #f0bd00;
+  background: #c04452;
+  transform: translateY(-2px);
 }
 
-/* Faded out while it's waiting on the server so nobody double-clicks it */
 .login-card button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
 
+/* Registration link */
+.login-switch {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #c5bdcf;
+}
+
+.login-switch a {
+  color: #dca0e9;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-switch a:hover {
+  text-decoration: underline;
+}
+
+/* Error message */
 .login-error {
   margin: -0.25rem 0 1rem;
-  padding: 0.6rem 0.75rem;
-  color: #8f1d27;
-  background: #fde8ea;
+  padding: 0.7rem 0.75rem;
+  color: #ffdce0;
+  background: #572832;
+  border: 1px solid #a34450;
   border-radius: 0.5rem;
   font-size: 0.95rem;
 }
 
-/* the "create account" / "log in" link under the form */
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .login-card button {
+    transition: none;
+  }
+
+  .login-card button:hover {
+    transform: none;
+  }
+}
+
+  color: #f1eff7;
+  background: #171520;
+  border: 1px solid #625771;
+  border-radius: 0.5rem;
+}
+
+.login-card input:focus {
+  border-color: #b66be0;
+  outline: none;
+}
+
+/* Keyboard accessibility */
+.login-card input:focus-visible,
+.login-card button:focus-visible,
+.login-switch a:focus-visible {
+  outline: 3px solid #f5c6ff;
+  outline-offset: 3px;
+}
+
+/* Login button */
+.login-card button {
+  width: 100%;
+  padding: 0.85rem;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #a83240;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.login-card button:hover:not(:disabled) {
+  background: #c04452;
+  transform: translateY(-2px);
+}
+
+.login-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Registration link */
 .login-switch {
-  margin: 1.25rem 0 0;
+  margin: 1.5rem 0 0;
   text-align: center;
   font-size: 0.95rem;
-  color: #4a5a73;
+  color: #c5bdcf;
 }
 
 .login-switch a {
-  color: #3b5ba7;
+  color: #dca0e9;
   font-weight: 600;
+  text-decoration: none;
+}
+
+.login-switch a:hover {
+  text-decoration: underline;
+}
+
+/* Error message */
+.login-error {
+  margin: -0.25rem 0 1rem;
+  padding: 0.7rem 0.75rem;
+  color: #ffdce0;
+  background: #572832;
+  border: 1px solid #a34450;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .login-card button {
+    transition: none;
+  }
+
+  .login-card button:hover {
+    transform: none;
+  }
 }
