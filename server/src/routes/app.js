@@ -84,11 +84,6 @@ app.use(
       sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
       secure: process.env.NODE_ENV === "production",
       maxAge: 60 * 60 * 1000,
-
-      sameSite: "strict",
-      secure: false, // Local HTTP development only.
-      maxAge: 60 * 60 * 1000,
-
     },
   })
 );
