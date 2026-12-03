@@ -121,3 +121,6 @@ http://localhost:5000/api/Generation
 Austin: I used quite a bit of AI for this project. I used AI to handle the planning for how to integrate the frontend to the server api. I also used AI for assisting with writing code, and had help from it for the README. Lastly I used AI to help understand bugs and overall error handling.
 
 Robert: I utilized AI for a small portion of the project. I used AI for small syntax checks before pushing the application to deployment. I also used AI for filling out values in the Ability mapping script to save time. 
+
+
+Joshua: I utilized AI for some beautification, specifically making a good pokeball, I used AI in the security logic to close holes and also for code syntax and code appearance (making the code look better in the terminal) as well as error handling. I also used AI for accessibility design help, specifically color recommendations and such.
